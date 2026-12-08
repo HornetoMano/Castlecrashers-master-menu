@@ -1,0 +1,89 @@
+; Castle Bots settings (v0.7.2). Edit with the game closed, then start the game.
+; Lines starting with ; or # are comments. Bad or missing values fall back to the default
+; and are noted once in castlebots.log.
+
+[bots]
+; How eager the bots are to chase and hit enemies, 0..100. 50 = default.
+; Lower = stay closer to you and only fight enemies near the group; higher = chase further.
+aggression = 50
+
+; How often the bots cast magic, 0..100. 50 = default, 0 = never cast on their own.
+magic_usage = 50
+
+; Boss air juggles (jump attacks on an airborne boss): 1 = on, 0 = off.
+air_juggles = 1
+
+; Most potions a bot buys in a shop when it can afford them, 0..5 (the game holds 5).
+; If a sandwich door (beefy ripoff door) is ahead, the bots keep enough gold for a sandwich.
+max_potions = 5
+
+; Seconds a weapon lying on the map must be there before a bot may pick it up (lets you grab it first).
+; Bots only take a map weapon that is stronger than the one they hold. The blacksmith wall has no wait.
+map_weapon_wait_seconds = 2
+
+; Bots pick up weapons (map and blacksmith wall): 1 = on, 0 = off.
+weapon_pickup = 1
+
+; Back Off Barbarian: milliseconds a bot waits between hops when calm, 0..5000 (default 1000).
+; In danger it hops sooner (at most 500 ms between hops, right away if a barbarian is next to it),
+; and when no barbarian is near it stands still (hopping non-stop tires the knight out).
+bob_hop_delay_ms = 1000
+
+; Seconds a bot waits after an optional combat item (boomerang, bomb) before it may use another one, 0..60 (default 3).
+; Needed uses (shovel at dig spots, the horn at the Hawkster mud / Flooded Temple door, potions) never wait.
+item_wait_seconds = 3
+
+; ---- Randomizer: sorteio de personagem/arma/pet/nivel de cada bot ----
+; Os valores tambem podem ser mudados ao vivo no menu F7 (valem ate fechar o jogo).
+
+; Sortear de novo a cada entrada na selecao de personagem: 1 = sim, 0 = so no menu/botao.
+random_on_join = 1
+
+; Aspectos sorteados (1 = sim, 0 = manter o atual/escolhido no menu):
+random_character = 1
+random_weapon = 1
+random_pet = 1
+random_level = 1
+
+; Faixa de nivel sorteada (1..99). Stats sao distribuidos como no jogo (teto base 25).
+random_level_min = 5
+random_level_max = 50
+
+; Bots nao repetem personagem/arma/pet entre si: 1 = sim.
+random_avoid_duplicates = 1
+
+; Grava arma+bonus em memoria ao entrar na fase (o sprite da arma pode demorar a trocar;
+;  0 = arma so pelo caminho normal: ferreiro/pickups preferindo a sorteada).
+random_apply_weapon = 1
+
+; HP maximo acompanha nivel/DEF sorteados (formula 69 + 3*nivel + 28*DEF): 1 = sim.
+random_scale_hp = 1
+
+; ---- v0.8: nivel manual do P1, mobs extras e IA do Back Off Barbarian ----
+; Nivel manual do jogador P1 (o personagem que voce escolhe): 1 = aplicar ao entrar
+; na fase. Stats redistribuidos na mesma proporcao atual; save nao e' tocado.
+p1_level_enabled = 0
+p1_level = 50
+
+; Modo mobs: mantem inimigos extras vivos — mobs mortos da sala voltam pela borda
+; da tela (pool e_human da propria fase). Experimental: ver README (limitacoes).
+mob_mode_enabled = 0
+; Quantos mobs extras manter vivos ao mesmo tempo (0..16).
+mob_extra_count = 4
+
+; Habilidade da IA dos bots no Back Off Barbarian (0..100, padrao 70): mais alto =
+; lookahead mais fundo e reage mais cedo; mais baixo = bot mais relaxado.
+bob_skill = 70
+
+; ---- v0.9: travar nivel, desbloquear armas e arma do P1 ----
+; Travar o nivel do P1: 1 = o XP nao sobe mais na sala (nivel/stats congelados
+; na entrada; funciona junto com p1_level).
+level_lock_enabled = 0
+
+; Liberar todas as armas para todos os jogadores, inclusive beta #1 e as de
+; console #24 Rubber-Handle Sword e #81 2x4: 1 = sim (so' em memoria).
+unlock_all_weapons = 0
+
+; Arma forcada do P1 ao entrar na fase: 0 = nenhuma (a do save), 1..86 = id da arma.
+; Os atributos da arma valem na hora; o sprite troca ao equipar de verdade.
+p1_weapon = 0

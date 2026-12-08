@@ -1,0 +1,4 @@
+build/
+out/
+src/third_party/
+*.log
