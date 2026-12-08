@@ -1,0 +1,49 @@
+CastleCrashers Master Menu v0.9.0
+================================
+
+Mod para Castle Crashers (Steam/PC): bots P2-P4 com sorteio de personagem,
+arma, pet e nivel; nivel manual e trava de nivel do P1; Mob Mode; IA do
+Back Off Barbarian; e todas as armas desbloqueadas (incluindo a beta #1
+Statless Skinny, a #24 Rubber-Handle Sword e a #81 2x4, de console).
+
+Uso SOMENTE no cooperativo local. Nao use em lobby online.
+
+REQUISITO
+  Jogue ao menos uma vez SEM o mod (ou tenha um cc_save.dat criado).
+
+INSTALACAO - WINDOWS (recomendado: instalador)
+  1. Feche o Castle Crashers.
+  2. Abra CastleCrashersMasterMenu-v0.9.0-Windows-Installer.exe
+     (ele detecta a pasta do jogo sozinho; se nao achar, use "Procurar pasta...").
+  3. Clique em "Instalar mod". Um backup do dinput8.dll anterior e criado.
+  4. Abra o jogo e aperte F7 para abrir o menu do mod.
+
+INSTALACAO - WINDOWS (manual, via .bat)
+  1. Feche o jogo.
+  2. Rode instalar.bat (passe a pasta entre aspas se nao detectar sozinho).
+  3. Abra o jogo e aperte F7.
+
+INSTALACAO - LINUX (Steam/Proton)
+  1. Feche o jogo.
+  2. Extraia o .tar.gz e rode:  ./install-linux.sh
+     (ou: CC_GAME="/caminho/SteamLibrary/steamapps/common/CastleCrashers" ./install-linux.sh)
+  3. Abra o jogo e aperte F7.
+
+DESINSTALAR
+  Windows: abra o instalador e clique em "Desinstalar" (ou desinstalar.bat).
+  Linux:   ./uninstall-linux.sh
+  O dinput8.dll anterior e restaurado a partir do backup mais recente.
+
+NOTAS IMPORTANTES
+  * O antivirus pode alertar sobre o dinput8.dll (mod nao-assinado).
+    Confira o SHA256 em SHA256SUMS.txt (no release do GitHub).
+  * castlebots.ini e castlebots.log sao criados na pasta do jogo.
+    Edite o INI com o jogo fechado; o menu F7 muda ao vivo ate fechar o jogo.
+  * Nada aqui altera seu cc_save.dat: tudo e aplicado so em memoria.
+  * Se o jogo nao abrir, reinicie o Steam por completo e tente de novo
+    (problema conhecido do wrapper do Steam Runtime, nao do mod).
+
+Projeto (codigo-fonte, issues): https://github.com/HornetoMano/Castlecrashers-master-menu
+
+Creditos: base Castle Bots de MrRobotoDomoArigato (MIT).
+Projeto de fa, sem afiliacao com The Behemoth.

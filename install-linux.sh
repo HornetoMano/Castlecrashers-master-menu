@@ -39,10 +39,14 @@ if [ -z "$GAME" ] || [ ! -f "$GAME/castle.exe" ]; then
   echo "Castle Crashers nao encontrado. Use: CC_GAME='/caminho/CastleCrashers' ./install-linux.sh" >&2
   exit 1
 fi
-DLL_SRC="out/dinput8.dll"
-[ -f "$DLL_SRC" ] || { echo "out/dinput8.dll nao existe: rode ./build.sh antes." >&2; exit 1; }
+# Aceita o pacote de release (dinput8.dll ao lado do script) e o layout do repo (out/).
+DLL_SRC=""
+for cand in "$PWD/dinput8.dll" "$PWD/out/dinput8.dll" "./dinput8.dll" "./out/dinput8.dll"; do
+  if [ -f "$cand" ]; then DLL_SRC="$cand"; break; fi
+done
+[ -n "$DLL_SRC" ] || { echo "dinput8.dll nao encontrado (nem ao lado do script, nem em out/). Baixe o pacote de release ou rode ./build.sh." >&2; exit 1; }
 
-if pgrep -f "castle.exe" >/dev/null 2>&1; then
+if pgrep -x "castle.exe" >/dev/null 2>&1; then
   echo "O jogo parece estar rodando. Feche o Castle Crashers e rode de novo." >&2; exit 1
 fi
 

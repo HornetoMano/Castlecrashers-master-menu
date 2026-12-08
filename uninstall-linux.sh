@@ -15,20 +15,22 @@ if [ -z "$GAME" ]; then
   for vdf in "$HOME/.local/share/Steam/steamapps/libraryfolders.vdf" \
              "/run/media/$USER"/*/SteamLibrary/steamapps/libraryfolders.vdf; do
     [ -f "$vdf" ] || continue
-    GOT="$(grep -E '^[[:space:]]*"path"' "$vdf" | sed -E 's/.*"path"[[:space:]]*"([^"]+)".*/\1/' | while IFS= read -r lib; do
-      [ -f "$lib/steamapps/common/CastleCrashers/castle.exe" ] && { echo "$lib/steamapps/common/CastleCrashers"; exit 0; }
-    done | head -1)"
-    [ -n "$GOT" ] && { GAME="$GOT"; break; }
+    while IFS= read -r lib; do
+      if [ -f "$lib/steamapps/common/CastleCrashers/castle.exe" ]; then
+        GAME="$lib/steamapps/common/CastleCrashers"; break
+      fi
+    done < <(grep -E '^[[:space:]]*"path"' "$vdf" 2>/dev/null | sed -E 's/.*"path"[[:space:]]*"([^"]+)".*/\1/')
+    [ -n "$GAME" ] && break
   done
 fi
 if [ -z "$GAME" ] || [ ! -f "$GAME/castle.exe" ]; then
   echo "Castle Crashers nao encontrado. Use --game ou CC_GAME." >&2; exit 1
 fi
-if pgrep -f "castle.exe" >/dev/null 2>&1; then
+if pgrep -x "castle.exe" >/dev/null 2>&1; then
   echo "O jogo parece estar rodando. Feche o Castle Crashers e rode de novo." >&2; exit 1
 fi
 echo "Jogo: $GAME"
-# So remove se for o nosso build (mesmo sha256 de out/dinput8.dll) ou nao houver build local.
+# Remove a dinput8.dll do mod e restaura o backup mais recente, se houver.
 rm -f "$GAME/dinput8.dll" && echo "removido: $GAME/dinput8.dll"
 bak="$(ls -t "$GAME"/dinput8.dll.bak-* 2>/dev/null | head -1 || true)"
 if [ -n "$bak" ]; then

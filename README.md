@@ -21,9 +21,22 @@ licença no fim. A análise de como o multiplayer/input do jogo funciona está e
 > Projeto não-oficial de fã. Não é afiliado à The Behemoth. Use **só no
 > cooperativo local** — online/lobby de rede não é suportado nem testado.
 
-## Instalação rápida (Linux + Proton, como na máquina onde foi testado)
+## Downloads (Releases)
 
-Pré-requisito: jogar **uma vez sem o mod** (ou ter o `cc_save.dat` já criado).
+Baixe da página de **[Releases](https://github.com/HornetoMano/Castlecrashers-master-menu/releases)**
+(sem compilar nada):
+
+| Arquivo | Para quem | Como instala |
+|---|---|---|
+| `CastleCrashersMasterMenu-v0.9.0-Windows-Installer.exe` | Windows | Clique duplo: detecta o jogo, instala/desinstala com backup |
+| `CastleCrashersMasterMenu-v0.9.0-windows.zip` | Windows (manual) | `dinput8.dll` + `instalar.bat`/`desinstalar.bat` |
+| `CastleCrashersMasterMenu-v0.9.0-linux.tar.gz` | Linux (Steam/Proton) | `./install-linux.sh` (acha o jogo, backup, instala) |
+| `SHA256SUMS.txt` | todos | hashes dos arquivos acima |
+
+Pré-requisito em qualquer caso: jogar **uma vez sem o mod** (criar o save).
+Feche o jogo antes de instalar. Depois, abra o jogo e aperte **F7**.
+
+## Instalação rápida (do código-fonte, Linux + Proton)
 
 ```bash
 ./build.sh              # requer g++-mingw-w64-i686  (sudo apt install g++-mingw-w64-i686)
@@ -33,6 +46,7 @@ Pré-requisito: jogar **uma vez sem o mod** (ou ter o `cc_save.dat` já criado).
 No Windows o caminho é o mesmo conceito: copie `out/dinput8.dll` para a pasta do
 jogo (`...\Steam\steamapps\common\CastleCrashers`). Para desinstalar:
 `./uninstall-linux.sh` (restaura o backup anterior, se havia).
+Para montar os assets de release: `./tools/make-release.sh v0.9.0 --rebuild`.
 
 Se o mod carregou, aparece `castlebots.log` na pasta do jogo. **F7** abre o menu.
 
@@ -251,6 +265,9 @@ src/bots.cpp            lobby/mapas/arena (sorteia ao entrar no lobby)
 src/menu.cpp            menu F7 (bots + seção Randomizer)
 src/xinput_virtual.*    controles virtuais Xbox 360 (P2/P3/P4)
 install-linux.sh        instala (com backup) achando o jogo pela Steam
+src/win_installer.cpp   instalador Windows (.exe, DLL embutida; GUI + CLI --install/--uninstall/--detect)
+packaging/              LEIA-ME.txt + instalar.bat/desinstalar.bat dos pacotes de release
+tools/make-release.sh   monta dist/ (installer.exe + windows.zip + linux.tar.gz + SHA256SUMS)
 tools/analyze_exe.py    análise de strings do castle.exe (multiplayer/input)
 docs/ANALISE_MULTIPLAYER.md   engenharia reversa resumida do multiplayer
 ```
