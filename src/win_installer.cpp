@@ -1,12 +1,12 @@
-// CastleCrashers Master Menu - instalador Windows (release v0.9.0).
+// CastleCrashers Master Menu - instalador Windows (release v0.9.1).
 // Win32 puro, sem dependencias alem do sistema. A dinput8.dll vai EMBUTIDA como
 // recurso RCDATA #101 (gerado em tools/make-release.sh via windres).
 //
 // Uso GUI: clique duplo -> detecta a pasta do jogo, botoes Instalar/Desinstalar.
 // Uso CLI (testavel/automatizavel):
-//   CastleCrashersMasterMenu-v0.9.0-Windows-Installer.exe --detect
-//   CastleCrashersMasterMenu-v0.9.0-Windows-Installer.exe --install ["<pasta do CastleCrashers>"]
-//   CastleCrashersMasterMenu-v0.9.0-Windows-Installer.exe --uninstall ["<pasta ...>"]
+//   CastleCrashersMasterMenu-v0.9.1-Windows-Installer.exe --detect
+//   CastleCrashersMasterMenu-v0.9.1-Windows-Installer.exe --install ["<pasta do CastleCrashers>"]
+//   CastleCrashersMasterMenu-v0.9.1-Windows-Installer.exe --uninstall ["<pasta ...>"]
 // Codigos de saida: 0 ok, 2 pasta nao encontrada, 3 jogo rodando, 4 erro de E/S.
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
@@ -258,7 +258,7 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     switch (msg) {
     case WM_CREATE: {
         HFONT font = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
-        HWND t = CreateWindowA("STATIC", "CastleCrashers Master Menu v0.9.0\n"
+        HWND t = CreateWindowA("STATIC", "CastleCrashers Master Menu v0.9.1\n"
             "Instala a dinput8.dll do mod na pasta do jogo (Steam/PC).\n"
             "Feche o jogo antes de instalar. Backup automatico e criado.\n"
             "Depois e so abrir o Castle Crashers e apertar F7.",
@@ -330,7 +330,7 @@ static int RunGui(HINSTANCE inst) {
     wc.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
     wc.hCursor = LoadCursorA(nullptr, IDC_ARROW);
     if (!RegisterClassA(&wc)) return 4;
-    HWND hwnd = CreateWindowA(wc.lpszClassName, "CastleCrashers Master Menu - Instalador v0.9.0",
+    HWND hwnd = CreateWindowA(wc.lpszClassName, "CastleCrashers Master Menu - Instalador v0.9.1",
                               WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_VISIBLE,
                               CW_USEDEFAULT, CW_USEDEFAULT, 560, 245, nullptr, nullptr, inst, nullptr);
     if (!hwnd) return 4;
@@ -378,7 +378,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE, LPSTR cmdLine, int) {
     if (nArgs > 0) {
         AttachConsole(ATTACH_PARENT_PROCESS);
         if (!strcmp(args[0], "--help") || !strcmp(args[0], "-h")) {
-            Con("CastleCrashers Master Menu - Instalador v0.9.0\n"
+            Con("CastleCrashers Master Menu - Instalador v0.9.1\n"
                 "  (sem argumentos)      abre a janela de instalacao\n"
                 "  --detect              imprime a pasta do jogo detectada\n"
                 "  --install [pasta]     instala o mod (detecta a pasta se omitido)\n"

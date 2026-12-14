@@ -28,9 +28,9 @@ Baixe da página de **[Releases](https://github.com/HornetoMano/Castlecrashers-m
 
 | Arquivo | Para quem | Como instala |
 |---|---|---|
-| `CastleCrashersMasterMenu-v0.9.0-Windows-Installer.exe` | Windows | Clique duplo: detecta o jogo, instala/desinstala com backup |
-| `CastleCrashersMasterMenu-v0.9.0-windows.zip` | Windows (manual) | `dinput8.dll` + `instalar.bat`/`desinstalar.bat` |
-| `CastleCrashersMasterMenu-v0.9.0-linux.tar.gz` | Linux (Steam/Proton) | `./install-linux.sh` (acha o jogo, backup, instala) |
+| `CastleCrashersMasterMenu-v0.9.1-Windows-Installer.exe` | Windows | Clique duplo: detecta o jogo, instala/desinstala com backup |
+| `CastleCrashersMasterMenu-v0.9.1-windows.zip` | Windows (manual) | `dinput8.dll` + `instalar.bat`/`desinstalar.bat` |
+| `CastleCrashersMasterMenu-v0.9.1-linux.tar.gz` | Linux (Steam/Proton) | `./install-linux.sh` (acha o jogo, backup, instala) |
 | `SHA256SUMS.txt` | todos | hashes dos arquivos acima |
 
 Pré-requisito em qualquer caso: jogar **uma vez sem o mod** (criar o save).
@@ -46,7 +46,7 @@ Feche o jogo antes de instalar. Depois, abra o jogo e aperte **F7**.
 No Windows o caminho é o mesmo conceito: copie `out/dinput8.dll` para a pasta do
 jogo (`...\Steam\steamapps\common\CastleCrashers`). Para desinstalar:
 `./uninstall-linux.sh` (restaura o backup anterior, se havia).
-Para montar os assets de release: `./tools/make-release.sh v0.9.0 --rebuild`.
+Para montar os assets de release: `./tools/make-release.sh v0.9.1 --rebuild`.
 
 Se o mod carregou, aparece `castlebots.log` na pasta do jogo. **F7** abre o menu.
 

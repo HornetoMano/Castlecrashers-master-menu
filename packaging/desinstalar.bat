@@ -1,5 +1,5 @@
 @echo off
-REM CastleCrashers Master Menu v0.9.0 - desinstalador manual (Windows)
+REM CastleCrashers Master Menu v0.9.1 - desinstalador manual (Windows)
 REM Uso: desinstalar.bat ["<pasta do CastleCrashers>"]
 setlocal
 cd /d "%~dp0"

@@ -1,5 +1,5 @@
 @echo off
-REM CastleCrashers Master Menu v0.9.0 - instalador manual (Windows)
+REM CastleCrashers Master Menu v0.9.1 - instalador manual (Windows)
 REM Uso: instalar.bat ["<pasta do CastleCrashers>"]
 setlocal
 cd /d "%~dp0"

@@ -1,4 +1,4 @@
-CastleCrashers Master Menu v0.9.0
+CastleCrashers Master Menu v0.9.1
 ================================
 
 Mod para Castle Crashers (Steam/PC): bots P2-P4 com sorteio de personagem,
@@ -13,7 +13,7 @@ REQUISITO
 
 INSTALACAO - WINDOWS (recomendado: instalador)
   1. Feche o Castle Crashers.
-  2. Abra CastleCrashersMasterMenu-v0.9.0-Windows-Installer.exe
+  2. Abra CastleCrashersMasterMenu-v0.9.1-Windows-Installer.exe
      (ele detecta a pasta do jogo sozinho; se nao achar, use "Procurar pasta...").
   3. Clique em "Instalar mod". Um backup do dinput8.dll anterior e criado.
   4. Abra o jogo e aperte F7 para abrir o menu do mod.

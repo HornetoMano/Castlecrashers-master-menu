@@ -4,12 +4,12 @@
 #   CastleCrashersMasterMenu-<ver>-windows.zip            (portatil: dll + .bat + LEIA-ME)
 #   CastleCrashersMasterMenu-<ver>-linux.tar.gz           (dll + install/uninstall-linux.sh)
 #   SHA256SUMS.txt
-# Uso: tools/make-release.sh [v0.9.0] [--rebuild]
+# Uso: tools/make-release.sh [v0.9.1] [--rebuild]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-VERSION="v0.9.0"
+VERSION="v0.9.1"
 REBUILD=0
 for a in "$@"; do
   case "$a" in

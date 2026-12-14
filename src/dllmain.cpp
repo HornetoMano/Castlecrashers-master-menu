@@ -29,7 +29,7 @@ BOOL WINAPI DllMain(HINSTANCE hinst, DWORD reason, LPVOID reserved) {
         LogInit();
         char exe[MAX_PATH] = {};
         GetModuleFileNameA(nullptr, exe, MAX_PATH);
-        Log("==== Castle Bots v0.9 + Randomizer (by MrRobotoDomoArigato; randomizer: sorteio de personagem/arma/pet/nivel; extras: nivel P1, trava de nivel, mob mode, IA BOB, todas as armas) attached to '%s' (pid %lu) ====",
+        Log("==== Castle Bots v0.9.1 + Randomizer (by MrRobotoDomoArigato; randomizer: sorteio de personagem/arma/pet/nivel; extras: nivel P1, trava de nivel, mob mode, IA BOB, todas as armas) attached to '%s' (pid %lu) ====",
             exe, (unsigned long)GetCurrentProcessId());
         // No heavy work under the loader lock: do everything in a worker thread.
         HANDLE t = CreateThread(nullptr, 0, InitThread, nullptr, 0, nullptr);
